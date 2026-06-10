@@ -59,6 +59,7 @@ const editarLibro = async (req,res)=>{
 const crearLibro = async (req,res)=>{
     try {
         const {title,author,image,comments,rating,categoriaId} = req.body
+        const user = await usuario.findByPk(req.usuario.id)
         console.log(rating)
         const nuevoLibro = await Libros.create({
             title,
@@ -67,7 +68,8 @@ const crearLibro = async (req,res)=>{
             comments,
             rating,
             categoriaId
-        })        
+        })
+        await user.add(nuevoLibro)
         res.status(200).json(nuevoLibro)
     } catch (error) {
         console.error(error)
@@ -78,13 +80,9 @@ const crearLibro = async (req,res)=>{
 const deleteLibro = async (req,res) =>{
     try {
        const {id} = req.params
-       console.log(id)
+       const user = await usuario.findByPk(req.usuario.id)
        const libroAEliminar = await Libros.findByPk(id)
-       const libroEliminado = await Libros.destroy({
-            where:{
-                id:id
-            }
-       }) 
+       const libroEliminado = await user.removeLibro(libroAEliminar)
        res.status(200).json({libroAEliminar,message:"Eliminado exitosamente"})
 
     } catch (error) {
@@ -117,7 +115,7 @@ const agregarLibroAUsuario = async (req, res) => {
     try {
         const { idUsuario, idLibro } = req.body
 
-        const user = await usuario.findByPk(idUsuario)
+        const user = await usuario.findByPk(req.usuario.id)
 
         const libro = await Libros.findByPk(idLibro)
 

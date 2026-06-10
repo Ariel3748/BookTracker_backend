@@ -15,11 +15,12 @@ const libroSchema = Joi.object({
         "any.required": "El autor es obligatorio"
     }),
 
-    rating: Joi.number().min(0).max(5).precision(2).required().messages({
+    rating: Joi.number().min(0).max(5).precision(2).required().multiple(0.5).messages({
         "number.base": "La valoracion debe ser numero",
         "number.empty": "La valoracion es obligatoria",
         "number.min": "La valoracion debe ser de al menos 0",
         "number.max": "La valoracion debe ser maximo de 5",
+        "number.multiple": "El rating debe ser múltiplo de 0.5 (ej: 0, 0.5, 1, 1.5, 2...)",
         "any.required": "La valoracion es obligatoria"
     }),
 

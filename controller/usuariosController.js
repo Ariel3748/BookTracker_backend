@@ -22,9 +22,7 @@ const getUsuarios = async (req,res)=>{
 const obtenerUsuarioxId = async (req, res) =>{
     try {
         const {id} = req.params
-        const user = await usuario.findByPk(id,{
-            attributes : ["nombre","apellido","nickname"]
-        })
+        const user = await req.foundUser
         res.status(200).json(user)
     } catch (error) {
         console.error(error)
