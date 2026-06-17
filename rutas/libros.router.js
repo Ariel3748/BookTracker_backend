@@ -16,4 +16,5 @@ router.delete('/:id',verificarToken,librosController.deleteLibro)
 router.post('/userLibro',verificarToken,librosController.agregarLibroAUsuario) //Validar usuario q existe, validar libro q existe
 
 
+
 module.exports = router

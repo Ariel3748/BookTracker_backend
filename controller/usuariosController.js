@@ -1,5 +1,5 @@
 const { where } = require('sequelize')
-const {usuario} = require('../models')
+const {usuario, Libros} = require('../models')
 const bcrypt = require('bcrypt')
 
 
@@ -91,7 +91,7 @@ const eliminarUsuario = async (req,res) =>{
 
 const getLibrosDeUsuario = async (req, res) => {
     try {
-        const { id } = req.params
+        const { id } = req.usuario
         const user = await usuario.findByPk(id, {
             include: [{ model: Libros, through: { attributes: [] } }]
             // through: { attributes: [] } oculta los campos de la tabla intermedia
