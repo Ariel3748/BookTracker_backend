@@ -7,6 +7,7 @@ const { where } = require('sequelize')
 const librosRouter = require('./rutas/libros.router')
 const usuariosRouter = require('./rutas/usuario.router')
 const authRouter = require('./rutas/auth.router')
+const categoriasRouter = require('./rutas/categorias.router')
 const cookieParser = require('cookie-parser')
 const cors = require('cors')
 
@@ -18,6 +19,7 @@ app.use(cookieParser())
 app.use(express.json())
 
 //Rutas
+app.use('/categorias',categoriasRouter)
 app.use('/libros',librosRouter)
 app.use('/usuarios',usuariosRouter)
 app.use('/auth',authRouter)

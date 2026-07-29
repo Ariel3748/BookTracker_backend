@@ -6,13 +6,12 @@ const login = async (req,res) =>{
 
     const {user,password} = req.body
     try {
-
         const userEnDB = await usuario.findOne({ //Agregar verificacion q exista un solo usuario x mail
             where:{
                 email:user
             }
         })
-        const loginCorrecto = await bcrypt.compare(password,userEnDB.password)
+        const loginCorrecto = await bcrypt.compare(password, userEnDB.password)
         if (!loginCorrecto) {
             return res.status(401).json({ message: 'Credenciales invalidas' })
         }
@@ -26,7 +25,8 @@ const login = async (req,res) =>{
             secure: process.env.NODE_ENV === 'production',     // solo se manda por HTTPS
             sameSite: 'strict' // protección contra CSRF
         })
-        res.status(200).json({ message: 'Login exitoso' })
+        const { password: _, ...userSinPassword } = userEnDB.toJSON()
+        res.status(200).json({ message: 'Login exitoso', user:userSinPassword })
     } catch (error) {
         console.error(error)
         res.status(500).json(error)
@@ -35,4 +35,21 @@ const login = async (req,res) =>{
 }
 
 
-module.exports = { login }
+const me = async (req, res) => {
+    try {
+        res.status(200).json(req.usuario) // { id, nickname }
+    } catch (error) {
+        res.status(401).json({ message: 'No autenticado' })
+    }
+}
+
+const logout = (req, res) => {
+    res.clearCookie('token')
+    res.status(200).json({ message: 'Logout exitoso' })
+    }
+
+
+module.exports = { login,
+    me,
+    logout
+ }

@@ -33,6 +33,7 @@ const obtenerUsuarioxId = async (req, res) =>{
 
 const crearUsuario = async (req,res) =>{ 
     try {
+        console.log("LLego al controller")
         const { nombre, apellido, nickname, email, password } = req.body
         const salt = await bcrypt.genSalt(5)
         const hashPswrd = await bcrypt.hash(password,salt)

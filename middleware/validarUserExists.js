@@ -1,4 +1,4 @@
-const {ususario} = require('../models')
+const {usuario} = require('../models')
 
 const validarUserExists = async (req,res,next) =>{
     try {
@@ -6,7 +6,7 @@ const validarUserExists = async (req,res,next) =>{
     const foundUser = await usuario.findByPk(id)
 
     if(!foundUser){
-        return res.status(400).json({error: "Credenciales Incorrectas"}            
+        return res.status(400).json({error: "Usuario no encontrado"}            
         )
     }
     req.foundUser = foundUser

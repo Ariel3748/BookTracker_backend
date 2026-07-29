@@ -4,7 +4,7 @@ const {Libros} = require('../models')
 const getLibros = async (req,res)=>{
     try {
         const libros = await Libros.findAll({
-            attributes:["id","title","author","comments","rating"]
+            attributes:["id","title","author","comments","rating", "image"]
         })
         res.status(200).json(libros)
     } catch (error) {
@@ -17,7 +17,7 @@ const obtenerUnLibro = async (req,res)=>{
     try {
         const {id} = req.params
         const libro = await Libros.findByPk(id,{
-            attributes:["title","author","comments","rating"]
+            attributes:["title","author","comments","rating","image"]
         })
         if(!libro){
             res.status(404).json({message:'Libro no encontrado :c'})
@@ -34,7 +34,7 @@ const editarLibro = async (req,res)=>{
     try {
         const {id} = req.params
         const libro = await Libros.findByPk(id,{
-            attributes:["title","author","image","comments","rating"]
+            attributes:["title","author","image","comments","rating","image"]
         })
         const camposaEditar = req.body
         const libroEditado = await Libros.update({
