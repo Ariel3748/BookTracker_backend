@@ -12,7 +12,7 @@ const cookieParser = require('cookie-parser')
 const cors = require('cors')
 
 app.use(cors({
-    origin: 'http://localhost:5173',
+    origin: process.env.FORONTEND_URL || 'http://localhost:5173',
     credentials: true 
 }))
 app.use(cookieParser())
@@ -28,6 +28,5 @@ app.use('/auth',authRouter)
 
 app.listen(PORT,async ()=>{
     await db.sequelize.sync()
-    console.log("Server corriendo en http://localhost:3000")
 
 })
