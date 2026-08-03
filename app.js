@@ -27,6 +27,11 @@ app.use('/auth',authRouter)
 
 
 app.listen(PORT,async ()=>{
-    await db.sequelize.sync()
+    try {
+        await db.sequelize.sync()
+        console.log("Conexion exitosa")
+    } catch (error) {
+        console.error('Error al conectar/sincronizar la base de datos:', error)
+    }
 
 })
