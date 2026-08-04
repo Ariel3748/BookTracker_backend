@@ -1,5 +1,5 @@
-const { where } = require('sequelize')
-const {Libros} = require('../models')
+const { where, Model } = require('sequelize')
+const {Libros, usuario} = require('../models')
 
 const getLibros = async (req,res)=>{
     try {
@@ -7,6 +7,22 @@ const getLibros = async (req,res)=>{
             attributes:["id","title","author","comments","rating", "image"]
         })
         res.status(200).json(libros)
+    } catch (error) {
+        console.error(error)
+        res.status(500).json(error)
+    }
+}
+
+const getLibrosDeUsuario = async (req, res) =>{
+    const {userId} = req.body
+    try {
+        const librosDeUser = await usuario.findByPk(userId,{
+            include : {
+                model : Libros,
+                through : {attributes : []}
+            }
+        })
+        res.status(200).json(librosDeUser)
     } catch (error) {
         console.error(error)
         res.status(500).json(error)
@@ -137,5 +153,6 @@ module.exports = {
     getLibros,
     deleteLibro,
     obtenerLibrosxCategoria,
-    agregarLibroAUsuario
+    agregarLibroAUsuario,
+    getLibrosDeUsuario
 }

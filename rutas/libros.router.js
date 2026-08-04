@@ -8,6 +8,7 @@ const router = Router()
 
 
 router.get('/',librosController.getLibros)
+router.get('/misLibros', librosController.getLibrosDeUsuario)
 router.get('/:id',librosController.obtenerUnLibro)
 router.get('/category/:idCategoria',librosController.obtenerLibrosxCategoria)
 router.post('/', verificarToken,validarLibro,librosController.crearLibro)
